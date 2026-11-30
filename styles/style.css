@@ -1,5 +1,265 @@
-/* Основные стили проекта. Это стили для темы, которую вы верстаете первой. */
-
 .page {
-  /* сохраните в разметке и стилях класс page у тега body. Он удобен, чтобы составлять селекторы для разных цветовых тем. */
+  color: var(--text-color);
+  font-family: var(--font-family);
+  font-size: 18px;
+  line-height: 1.3;
+  background-color: var(--background-color);
+  background-image: var(--background-image);
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+.header,
+.footer {
+  height: 100vh;
+  min-height: 668px;
+  padding: var(--page-padding);
+}
+
+.decorated-zone {
+  position: relative;
+}
+
+.decorated-zone::before,
+.decorated-zone::after {
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  color: var(--heading-color);
+  content: '';
+}
+
+.decorated-zone::before {
+  top: var(--page-padding);
+  right: var(--page-padding);
+  border-top: 1px solid;
+  border-right: 1px solid;
+}
+
+.decorated-zone::after {
+  bottom: var(--page-padding);
+  left: var(--page-padding);
+  border-bottom: 1px solid;
+  border-left: 1px solid;
+}
+
+.header {
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+}
+
+.header__rec {
+  position: absolute;
+  top: var(--page-padding);
+  right: calc(var(--page-padding) + 9px);
+  display: var(--rec-display);
+  align-items: center;
+  gap: 10px;
+  color: var(--accent-color);
+}
+
+.header__rec::after {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: currentColor;
+  box-shadow: 0 0 4px 2px currentColor;
+  content: '';
+}
+
+.header__theme-menu {
+  align-self: center;
+  justify-self: end;
+}
+
+.header__theme-menu-list {
+  display: grid;
+  gap: 10px;
+}
+
+.header__theme-menu-button {
+  width: 70px;
+  padding: 0;
+  border: 1px solid transparent;
+  color: var(--heading-color);
+  line-height: 24px;
+  text-transform: lowercase;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.header__theme-menu-button_active {
+  border-color: currentColor;
+  pointer-events: none;
+}
+
+.header__theme-menu-button:hover {
+  border-color: var(--menu-hover-color);
+}
+
+.header__theme-menu-button:focus {
+  outline: none;
+}
+
+.header__theme-menu-button:focus-visible {
+  border-bottom-color: currentColor;
+}
+
+.header__title,
+.footer__title {
+  color: var(--title-color);
+  font-size: var(--title-size);
+  line-height: 0.825;
+}
+
+.header__title {
+  text-shadow: 4px 4px 0 var(--accent-color);
+}
+
+.header__subtitle {
+  align-self: center;
+  font-weight: 700;
+}
+
+.title-decor {
+  color: var(--decor-text-color);
+  background-color: var(--accent-color);
+}
+
+.content {
+  display: grid;
+  gap: var(--section-gap);
+  padding: 40px var(--page-padding);
+}
+
+.content__section,
+.content__section-body {
+  display: grid;
+  gap: 20px;
+}
+
+.content__section-title {
+  color: var(--heading-color);
+}
+
+.content__section-title,
+.content__section-subtitle,
+.content__article-title,
+.gallery__title {
+  font-size: inherit;
+}
+
+.content__article {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+
+.content__article-title_regular {
+  font-weight: 400;
+}
+
+.content__link {
+  text-decoration: none;
+  text-shadow: 2px 2px 0 var(--accent-color);
+}
+
+.content__link:hover {
+  border-bottom: 1px solid currentColor;
+}
+
+.content__link:focus {
+  outline: none;
+}
+
+.content__link:focus-visible {
+  outline: 1px solid currentColor;
+}
+
+.gallery,
+.gallery__items {
+  display: grid;
+  gap: var(--page-padding);
+}
+
+.gallery__image {
+  width: 100%;
+}
+
+.footer {
+  display: grid;
+  place-items: center;
+}
+
+.footer__title {
+  text-shadow: 2px 2px 0 var(--footer-shadow-color);
+}
+
+@media (width >= 768px) {
+  .header__title {
+    margin-left: calc(-1 * var(--page-padding));
+  }
+
+  .header__subtitle {
+    justify-self: end;
+    width: 50%;
+  }
+
+  .content {
+    padding-block: 60px;
+  }
+
+  .content__section_type_reasons,
+  .content__section_type_tips {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+
+  .content__section_type_distractions .content__section-title {
+    width: calc((100% - 40px) / 3);
+  }
+
+  .gallery__items {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .gallery__image {
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .gallery__image:nth-child(1) {
+    grid-column: span 2;
+  }
+
+  .gallery__image:nth-child(2),
+  .gallery__image:nth-child(3) {
+    grid-row: span 2;
+  }
+
+  .gallery__image:nth-child(5) {
+    grid-column: span 2;
+  }
+}
+
+@media (width >= 1024px) {
+  .header__theme-menu {
+    align-self: start;
+    justify-self: center;
+  }
+
+  .header__theme-menu-list {
+    grid-auto-flow: column;
+  }
+
+  .content__section_type_reasons,
+  .content__section_type_tips,
+  .content__section_type_distractions .content__section-body {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .content__section_type_reasons .content__section-body,
+  .content__section_type_tips .content__section-body {
+    grid-column: span 2;
+  }
 }
